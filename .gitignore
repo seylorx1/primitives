@@ -1,0 +1,36 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+.nomedia
+
+# Godot-specific ignores
+.import/
+export.cfg
+export_credentials.cfg
+*.tmp
+
+# Imported translations (automatically generated from CSV files)
+*.translation
+
+# Mono-specific ignores
+.mono/
+data_*/
+mono_crash.*.json
+
+# VSCode Features
+.vscode/
+
+# Project files
+lib/
+cv/onnx/
+
+# Lockfiles
+*.afphoto~lock~
+
+# Files that need to remain private.
+data/api_keys/*
+
+build/
+
+# MacOS
+.DS_Store

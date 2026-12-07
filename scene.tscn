@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://cxampttd2vbxd"]
+
+[ext_resource type="Material" uid="uid://bee04k8g0wn5e" path="res://Materials/Wood/White Veneer/white_oak_veneer.tres" id="1_ulcgi"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_det4t"]
+size = Vector2(10, 10)
+orientation = 1
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_det4t"]
+
+[sub_resource type="Environment" id="Environment_det4t"]
+ambient_light_source = 2
+
+[node name="Scene" type="Node3D" unique_id=615527131]
+
+[node name="World" type="Node3D" parent="." unique_id=1718366648]
+
+[node name="Floor" type="Node3D" parent="World" unique_id=1993645983]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/Floor" unique_id=562385517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013717413, 0.012622416, -0.16322641)
+material_override = ExtResource("1_ulcgi")
+mesh = SubResource("QuadMesh_det4t")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="World/Floor" unique_id=1219790230]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/Floor/StaticBody3D" unique_id=1698749772]
+shape = SubResource("WorldBoundaryShape3D_det4t")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="World" unique_id=970456818]
+transform = Transform3D(1, 0, 0, 0, 0.5570158, 0.8305019, 0, -0.8305019, 0.5570158, 0, 2.9783945, 1.2492838)
+light_energy = 2.0
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="World" unique_id=1810383162]
+environment = SubResource("Environment_det4t")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1081714448]
+transform = Transform3D(1, 0, 0, 0, 0.9222597, 0.38657093, 0, -0.38657093, 0.9222597, 0, 3.2332246, 3.6325014)
+
+[node name="ConeTwistJoint3D" type="ConeTwistJoint3D" parent="." unique_id=1566344526]
